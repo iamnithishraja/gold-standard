@@ -5,6 +5,11 @@ import { motion, type Variants } from "framer-motion";
 import { useEffect, useState } from "react";
 import Gallery from "@/components/Gallery";
 
+// Exact OpenTable experience link from the account manager — do not replace
+// (this version avoids cover fees on bookings from the site).
+const OPENTABLE_URL =
+  "https://www.opentable.com/booking/experiences-availability?rid=1397977&restref=1397977&experienceId=869592&utm_source=external&utm_medium=referral&utm_campaign=shared";
+
 // Animation variants
 const fadeInUp: Variants = {
   hidden: { opacity: 0, y: 30 },
@@ -211,7 +216,9 @@ export default function Home() {
             className="flex flex-col sm:flex-row gap-4 justify-center items-center"
           >
             <a
-              href="#reservations"
+              href={OPENTABLE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn-gold px-10 py-4 text-sm tracking-widest uppercase font-medium rounded-none min-w-[200px]"
             >
               Reserve Now
@@ -438,49 +445,25 @@ export default function Home() {
             variants={fadeInUp}
             className="font-[family-name:var(--font-inter)] text-white/50 text-base mb-12 max-w-md mx-auto leading-relaxed"
           >
-            Seats are limited. Secure yours through your preferred platform.
+            Seats are limited. Secure yours through OpenTable.
           </motion.p>
 
           {/* Reservation Buttons */}
           <motion.div
             variants={fadeInUp}
-            className="flex flex-col sm:flex-row gap-5 justify-center items-center"
+            className="flex justify-center items-center"
           >
             <motion.a
-              href="http://resy.com/link?venue_id=81199"
+              href={OPENTABLE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Book on Resy"
+              aria-label="Book on OpenTable"
               className="btn-gold inline-block px-10 py-4 text-sm tracking-widest uppercase font-medium rounded-none min-w-[180px] text-center"
               whileHover={{ scale: 1.04, boxShadow: "0 0 24px rgba(212,175,55,0.35)" }}
               whileTap={{ scale: 0.97 }}
               transition={{ duration: 0.22, ease: "easeOut" }}
             >
-              Book on Resy
-            </motion.a>
-            <motion.a
-              href="https://sevn.ly/x35f2Ifs"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Book on SevenRooms"
-              className="btn-outline-gold inline-block px-10 py-4 text-sm tracking-widest uppercase font-medium rounded-none min-w-[180px] text-center"
-              whileHover={{ scale: 1.04, boxShadow: "0 0 18px rgba(212,175,55,0.15)" }}
-              whileTap={{ scale: 0.97 }}
-              transition={{ duration: 0.22, ease: "easeOut" }}
-            >
-              SevenRooms
-            </motion.a>
-            <motion.a
-              href="https://www.opentable.com/r/gold-standard-sushi?ref=1068"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Book on OpenTable"
-              className="btn-outline-gold inline-block px-10 py-4 text-sm tracking-widest uppercase font-medium rounded-none min-w-[180px] text-center"
-              whileHover={{ scale: 1.04, boxShadow: "0 0 18px rgba(212,175,55,0.15)" }}
-              whileTap={{ scale: 0.97 }}
-              transition={{ duration: 0.22, ease: "easeOut" }}
-            >
-              OpenTable
+              Book on OpenTable
             </motion.a>
           </motion.div>
         </motion.div>
